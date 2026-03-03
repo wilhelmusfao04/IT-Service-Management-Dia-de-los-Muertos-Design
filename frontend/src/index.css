@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Fredoka+One&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+  min-height: 100vh;
+  color: #FFF8DC;
+}
+
+/* Día de los Muertos Card Styles */
+.muertos-card {
+  background: linear-gradient(145deg, rgba(26, 26, 46, 0.95), rgba(22, 33, 62, 0.95));
+  border: 3px solid #FF6B35;
+  border-radius: 16px;
+  box-shadow: 
+    0 0 10px rgba(255, 107, 53, 0.3),
+    0 0 20px rgba(255, 20, 147, 0.2),
+    inset 0 0 30px rgba(255, 215, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.muertos-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #FF6B35, #FF1493, #FFD700, #40E0D0, #8B008B);
+}
+
+/* Papel Picado Banner Effect */
+.papel-picado {
+  background: repeating-linear-gradient(
+    90deg,
+    #FF6B35 0px,
+    #FF6B35 20px,
+    #FF1493 20px,
+    #FF1493 40px,
+    #FFD700 40px,
+    #FFD700 60px,
+    #40E0D0 60px,
+    #40E0D0 80px,
+    #8B008B 80px,
+    #8B008B 100px
+  );
+  height: 8px;
+  clip-path: polygon(
+    0% 0%, 5% 100%, 10% 0%, 15% 100%, 20% 0%, 25% 100%, 30% 0%, 35% 100%, 
+    40% 0%, 45% 100%, 50% 0%, 55% 100%, 60% 0%, 65% 100%, 70% 0%, 75% 100%, 
+    80% 0%, 85% 100%, 90% 0%, 95% 100%, 100% 0%
+  );
+}
+
+/* Sugar Skull Button */
+.muertos-btn {
+  background: linear-gradient(135deg, #FF6B35, #FF1493);
+  color: #FFF8DC;
+  border: 2px solid #FFD700;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.muertos-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.5), 0 0 40px rgba(255, 20, 147, 0.3);
+}
+
+.muertos-btn::after {
+  content: '💀';
+  position: absolute;
+  right: 10px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.muertos-btn:hover::after {
+  opacity: 1;
+}
+
+/* Marigold Input */
+.muertos-input {
+  background: rgba(26, 26, 46, 0.8);
+  border: 2px solid #FF9F1C;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #FFF8DC;
+  transition: all 0.3s ease;
+}
+
+.muertos-input:focus {
+  outline: none;
+  border-color: #FFD700;
+  box-shadow: 0 0 15px rgba(255, 159, 28, 0.4);
+}
+
+.muertos-input::placeholder {
+  color: rgba(255, 248, 220, 0.5);
+}
+
+/* Calavera Badge */
+.muertos-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.muertos-badge-orange {
+  background: linear-gradient(135deg, #FF6B35, #FF8C5A);
+  color: #1A1A2E;
+}
+
+.muertos-badge-pink {
+  background: linear-gradient(135deg, #FF1493, #FF69B4);
+  color: #FFF8DC;
+}
+
+.muertos-badge-yellow {
+  background: linear-gradient(135deg, #FFD700, #FFEC8B);
+  color: #1A1A2E;
+}
+
+.muertos-badge-turquoise {
+  background: linear-gradient(135deg, #40E0D0, #20B2AA);
+  color: #1A1A2E;
+}
+
+.muertos-badge-purple {
+  background: linear-gradient(135deg, #8B008B, #9932CC);
+  color: #FFF8DC;
+}
+
+/* Scrollbar with Marigold colors */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A2E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF6B35, #FF1493);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FFD700, #FF6B35);
+}
+
+/* Floating Skull Animation */
+@keyframes floatSkull {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(2deg); }
+  75% { transform: translateY(5px) rotate(-2deg); }
+}
+
+.float-skull {
+  animation: floatSkull 4s ease-in-out infinite;
+}
+
+/* Glowing Text */
+.glow-text {
+  text-shadow: 
+    0 0 10px #FF6B35,
+    0 0 20px #FF1493,
+    0 0 30px #FFD700;
+}
+
+html {
+  scroll-behavior: smooth;
+}
